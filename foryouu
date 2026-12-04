@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposal Letter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{
+  --bg1:#fff0f3; --bg2:#ffd3dc; --win:#ffc2cf; --win-edge:#e0607e; --grid:#ffb0c2;
+  --ink:#7a1f3d; --yes:#e0607e; --yes-ink:#fff; --no:#fff; --no-ink:#7a1f3d; --heart:#ff6f91;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#3a1624; --bg2:#5a1f38; --win:#8a3552; --win-edge:#ff8fab; --grid:#7a2c47;
+    --ink:#ffe3ea; --yes:#ff6f91; --yes-ink:#3a1624; --no:#ffe3ea; --no-ink:#5a1f38; --heart:#ff8fab;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#3a1624; --bg2:#5a1f38; --win:#8a3552; --win-edge:#ff8fab; --grid:#7a2c47;
+  --ink:#ffe3ea; --yes:#ff6f91; --yes-ink:#3a1624; --no:#ffe3ea; --no-ink:#5a1f38; --heart:#ff8fab;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 30% 20%,var(--bg1),var(--bg2));
+  font-family:"Press Start 2P",ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.heart{position:fixed;bottom:-40px;color:var(--heart);pointer-events:none;animation:rise linear forwards;opacity:.8;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.win{position:relative;z-index:1;width:min(92vw,400px);background:var(--win);border:4px solid var(--win-edge);
+  box-shadow:6px 6px 0 var(--win-edge);image-rendering:pixelated}
+.bar{display:flex;justify-content:space-between;align-items:center;background:var(--win-edge);color:#fff;padding:6px 10px;font-size:9px}
+.body{padding:22px 18px 26px;text-align:center;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:16px 16px}
+#cat{width:140px;height:140px;display:block;margin:0 auto 14px;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+h1{font-size:14px;line-height:1.7;margin:0 0 8px;font-weight:400}
+p{font-size:9px;line-height:1.9;margin:0 0 18px}
+.btns{position:relative;height:56px;display:flex;justify-content:center;align-items:center;gap:16px}
+button{font:inherit;font-size:11px;padding:12px 16px;border:3px solid var(--win-edge);cursor:pointer;box-shadow:3px 3px 0 var(--win-edge)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--win-edge)}
+#yes{background:var(--yes);color:var(--yes-ink)}
+#no{background:var(--no);color:var(--no-ink);transition:transform .15s}
+@media (prefers-reduced-motion:reduce){#cat{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<div class="win" role="main">
+  <div class="bar"><span>proposal.exe</span><span aria-hidden="true">♥ ♥ ✕</span></div>
+  <div class="body">
+    <svg id="cat" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Pixel cat"></svg>
+    <h1 id="title">Will you be my Valentine?</h1>
+    <p id="sub">I made this just for you ♥</p>
+    <div class="btns">
+      <button id="yes">YES</button>
+      <button id="no">NO</button>
+    </div>
+  </div>
+</div>
+<script>
+// Edit these two lines to personalize
+var QUESTION = "I love you, my love ";
+var SUBTEXT  = "♥ Still love me?";
+
+document.getElementById("title").textContent = QUESTION;
+document.getElementById("sub").textContent = SUBTEXT;
+
+// Pixel cat: # black, w white, p pink
+var grid = [
+  "..##........##..",
+  ".#e#........#e#.",
+  ".#ee########ee#.",
+  ".##############.",
+  "################",
+  "###ww######ww###",
+  "##w##w####w##w##",
+  "###ww######ww###",
+  "#pp####pp####pp#",
+  "######w##w######",
+  "#######ww#######",
+  ".#####rrrr#####.",
+  "..#####rr#####..",
+  "..###wwwwww###..",
+  "..############..",
+  "..####....####.."
+];
+var cat = document.getElementById("cat"), svg = "";
+grid.forEach(function(row, y){
+  row.split("").forEach(function(c, x){
+    var f = {"#":"#1b1b22", w:"#fff", p:"#ff8fab", e:"#ff9db5", r:"#ff4d79"}[c] || null;
+    if (f) svg += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+f+'"/>';
+  });
+});
+cat.innerHTML = svg;
+
+function spawn(n){
+  for (var i = 0; i < n; i++){
+    var h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "♥";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (12 + Math.random()*26) + "px";
+    h.style.animationDuration = (5 + Math.random()*6) + "s";
+    document.body.appendChild(h);
+    setTimeout(function(el){ el.remove(); }.bind(null, h), 11500);
+  }
+}
+spawn(12);
+setInterval(function(){ spawn(1); }, 700);
+
+var yes = document.getElementById("yes"), no = document.getElementById("no"), grow = 1;
+function dodge(){
+  var r = no.getBoundingClientRect();
+  var dx = (Math.random() - .5) * Math.min(window.innerWidth*.6, 260);
+  var dy = (Math.random() - .5) * 140;
+  no.style.transform = "translate("+dx+"px,"+dy+"px)";
+  grow = Math.min(grow + .18, 2.2);
+  yes.style.transform = "scale(" + grow + ")";
+  yes.style.margin = "0 " + ((grow-1)*20) + "px";
+}
+no.addEventListener("mouseenter", dodge);
+no.addEventListener("touchstart", function(e){ e.preventDefault(); dodge(); }, {passive:false});
+no.addEventListener("click", dodge);
+
+yes.addEventListener("click", function(){
+  document.getElementById("title").textContent = "Yay! I knew it ♥";
+  document.querySelector(".btns").style.display = "none";
+  spawn(60);
+});
+</script>
+</body>
+</html>
